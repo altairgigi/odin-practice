@@ -1,0 +1,29 @@
+@charset "UTF-8";
+
+body {
+    background-color: grey;
+}
+
+.header {
+    background-color: aliceblue;
+}
+
+.sidebar {
+    background-color: blue;
+}
+
+.main-content {
+    background-color: bisque;
+}
+
+.projects {
+    background-color: lime;
+}
+
+.announcements {
+    background-color: tomato;
+}
+
+.trending {
+    background-color: cyan;
+}

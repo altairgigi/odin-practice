@@ -1,58 +1,133 @@
 const digits = document.querySelectorAll(".digit");
-const operations =document.querySelectorAll(".operators");
+const mathOperation = document.querySelectorAll(".operator-math");
+const funcOperation = document.querySelectorAll(".operator-func")
 const display = document.getElementById("display");
-let num1;
-let num2;
-let oper;
+let displayArray = ["0"];
+let number1 = 0;
+let number2 = 0;
+let operator = null;
+let isResultOnDisplay = false;
 
 digits.forEach( dig => (
     dig.addEventListener("click", () => {
-    if(display.innerText === "0"){
-        display.innerHTML = dig.innerText;
+    if(!isResultOnDisplay){
+        if(displayArray[0] === "0" && displayArray.length === 1){
+            displayArray[0] = dig.innerText;
+            display.innerHTML = displayArray.join("");
+        }
+        else{
+            displayArray.push(dig.innerText);
+            display.innerHTML = displayArray.join("");
+        }
     }
     else{
-        display.innerHTML += dig.innerText;
+        displayArray.splice(0, displayArray.length, dig.innerText);
+        display.innerHTML = displayArray.join("");
+        isResultOnDisplay = false;
     }
 }
 )));
 
-operations.forEach( op => (
+
+mathOperation.forEach( op => (
     op.addEventListener("click", () => {
-    if(num1 === null) {
-        num1 = display.innerHTML;
-        console.log(num1);
+        if(operator === null) {
+            number1 = parseFloat(display.innerHTML);
+            displayArray.splice(0, displayArray.length, "0");
+            console.log("number1 is " + number1);
+            if(op.id != "equal") {
+                operator = op.id;
+                console.log(operator);
+            }
+        }
+        else{
+            if(!isResultOnDisplay){
+                number2 = parseFloat(display.innerHTML);
+                console.log("number2 is " + number2);
+                number1 = operate(operator, number1, number2);
+                display.innerHTML = number1;
+                if(display.innerHTML === "ERROR") {
+                    console.log("error: divison by zero");
+                    reset();
+                }
+                else{
+                    displayArray.splice(0, displayArray.length, "0");
+                    number2 = 0;
+                    isResultOnDisplay = true;
+                    console.log(number1 + number2 + operator);
+                }
+            }
+            if(op.id === "equal") {
+                console.log("equal pressed");
+                operator = null;
+            }
+            else{
+                operator = op.id;
+            }
+        }
     }
-    else{
-        num2 = display.innerHTML;
-        console.log(num2);
+)));
+
+funcOperation.forEach( op => (
+    op.addEventListener("click", () => {
+        if(op.id === "dot") {
+            if(displayArray.indexOf(".") === -1) {
+                displayArray.push(".");
+                display.innerHTML = displayArray.join("");
+            }
+        }
+        else if(op.id === "back"){
+            if(isResultOnDisplay) {
+                reset();
+                console.log("back reset");
+            }
+            else if(displayArray.length > 1){
+                displayArray.pop();
+                display.innerHTML = displayArray.join("");
+            }
+            else{
+                display.innerHTML = "0";
+                if(displayArray[0] != 0){
+                    displayArray.splice(0, 1 , "0");
+                }
+            }
+        }
+        else if(op.id === "clear"){
+            reset();
+            console.log("clear reset");
+        }
     }
-    if(oper === null) {
-        oper = op.innerHTML;
-    }
-    else{
-        display.inn = operate(oper, num1, num2);
-        oper = op.innerHTML;
-    }
-}
 )));
 
 function operate(op, n1, n2) {
-    if(op === "-"){
-        return n1 - n2;
+    let result;
+    if(op === "minus"){
+        console.log((n1 - n2));
+        result = n1 - n2;
     }
-    else if(op === "+") {
-        return n1 + n2;
+    else if(op === "plus") {
+        console.log((n1 + n2));
+        result = n1 + n2;
     }
-    else if(op === "/") {
+    else if(op === "divide") {
         if(n2 === 0) {
-            return "Error: division by zero";
+            result = "ERROR";
         }
-        return n1 / n2;
+        console.log((n1 / n2));
+        result = n1 / n2;
     }
-    else if(op === "*") {
-        return n1 * n2;
+    else if(op === "mult") {
+        console.log((n1 * n2));
+        result = n1 * n2;
     }
-    else if(op === "Clear") {
-        display.innerHTML = "0";
-    }
+    return Math.round(result * 100000000) / 100000000;
+};
+
+function reset() {
+    displayArray.splice(0, displayArray.length, "0");
+    display.innerHTML = displayArray.join("");
+    number1 = 0;
+    number2 = 0;
+    operator = null;
+    isResultOnDisplay = false;
 };
