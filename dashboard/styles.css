@@ -1,98 +1,99 @@
 @charset "UTF-8";
 
 * {
-    font-family: roboto, monospace, sans-serif;
+  font-family: roboto, monospace, sans-serif;
 }
 
 body {
-    display: grid;
-    background-color: grey;
-    grid-template-areas: 
+  display: grid;
+  background-color: grey;
+  grid-template-areas:
     'sidebar head head head head head head'
     'sidebar main main main main main main'
     'sidebar main main main main main main'
     'sidebar main main main main main main';
-    margin: 0;
-    height: 100vh;
+  margin: 0;
+  height: 100vh;
 }
 
 header {
-    display: grid;
-    grid-area: head;
-    grid-template-rows: auto auto;
-    background-color: aliceblue;
+  display: grid;
+  grid-area: head;
+  grid-template-rows: auto auto;
+  background-color: aliceblue;
 }
 
-header .upper-panel, .lower-panel {
-    display: grid;
-    grid-template-columns: auto auto;
+header .upper-panel,
+.lower-panel {
+  display: grid;
+  grid-template-columns: auto auto;
 }
 
-.welcome{
-    display: grid;
-    grid-template-columns: 20% auto auto;
+.welcome {
+  display: grid;
+  grid-template-columns: 20% auto auto;
 }
 
 .buttons {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    max-height: 50%;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  max-height: 50%;
 }
 
 .sidebar {
-    display: grid;
-    grid-area: sidebar;
-    grid-template-columns: auto;
-    grid-template-rows: auto auto auto;
-    background-color: blue;
+  display: grid;
+  grid-area: sidebar;
+  grid-template-columns: auto;
+  grid-template-rows: auto auto auto;
+  background-color: blue;
 }
 
 .site-logo {
-    display: grid;
-    grid-template-columns: 20% 80%;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 20% 80%;
+  align-items: center;
 }
 
 .main-content {
-    display: grid;
-    grid-area: main;
-    grid-template-areas:
+  display: grid;
+  grid-area: main;
+  grid-template-areas:
     'projects projects projects announcements'
     'projects projects projects trending';
-    background-color: lightgrey;
-    padding: 1%;
-    gap: 1%;
+  background-color: lightgrey;
+  padding: 1%;
+  gap: 1%;
 }
 
 .projects {
-    display: grid;
-    grid-area: projects;
-    grid-template-columns: auto auto;
-    grid-template-rows: auto auto auto;
-    gap: 1%;
+  display: grid;
+  grid-area: projects;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto auto;
+  gap: 1%;
 }
 
-.projects > section {
-    background-color: aliceblue;
-    border-radius: 30px;
-    padding: 2%;
-    box-shadow: -4x 4px 10px black;
+.projects>section {
+  background-color: aliceblue;
+  border-radius: 30px;
+  padding: 2%;
+  box-shadow: -4x 4px 10px black;
 }
 
 .announcements-box {
-    display: grid;
-    grid-area: announcements;
-    background-color: aliceblue;
-    border-radius: 30px;
-    padding: 2%;
-    box-shadow: -6x 6px 10px black;
+  display: grid;
+  grid-area: announcements;
+  background-color: aliceblue;
+  border-radius: 30px;
+  padding: 2%;
+  box-shadow: -6x 6px 10px black;
 }
 
 .trending-box {
-    display: grid;
-    grid-area: trending;
-    background-color: aliceblue;
-    border-radius: 30px;
-    padding: 2%;
-    box-shadow: -6x 6px 10px black;
+  display: grid;
+  grid-area: trending;
+  background-color: aliceblue;
+  border-radius: 30px;
+  padding: 2%;
+  box-shadow: -6x 6px 10px black;
 }
