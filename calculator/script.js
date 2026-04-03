@@ -2,6 +2,7 @@ const digits = document.querySelectorAll(".digit");
 const mathOperation = document.querySelectorAll(".operator-math");
 const funcOperation = document.querySelectorAll(".operator-func")
 const display = document.getElementById("display");
+const history = document.getElementById("history");
 let displayArray = ["0"];
 let number1 = 0;
 let number2 = 0;
@@ -13,12 +14,14 @@ digits.forEach(dig => (
     if (!isResultOnDisplay) {
       if (displayArray[0] === "0" && displayArray.length === 1) {
         displayArray[0] = dig.innerText;
-        display.innerHTML = displayArray.join("");
+      }
+      else if (displayArray[0] == "-" && displayArray[1] === "0") {
+        displayArray[1] = dig.innerText;
       }
       else {
         displayArray.push(dig.innerText);
-        display.innerHTML = displayArray.join("");
       }
+      display.innerHTML = displayArray.join("");
     }
     else {
       displayArray.splice(0, displayArray.length, dig.innerText);
@@ -31,39 +34,49 @@ digits.forEach(dig => (
 
 mathOperation.forEach(op => (
   op.addEventListener("click", () => {
-    if (operator === null) {
-      number1 = parseFloat(display.innerHTML);
-      displayArray.splice(0, displayArray.length, "0");
-      console.log("number1 is " + number1);
-      if (op.id != "equal") {
-        operator = op.id;
-        console.log(operator);
+    if (op.id === "equal") {
+      console.log("equal pressed");
+      if (operator !== null) {
+        if (!isResultOnDisplay) {
+          number2 = parseFloat(display.innerHTML);
+        }
+        number1 = operate(operator, number1, number2);
+        display.innerHTML = number1;
+        history.innerHTML = "";
+        displayArray.splice(0, displayArray.length, "0");
+        isResultOnDisplay = true;
       }
     }
     else {
-      if (!isResultOnDisplay) {
-        number2 = parseFloat(display.innerHTML);
-        console.log("number2 is " + number2);
-        number1 = operate(operator, number1, number2);
-        display.innerHTML = number1;
-        if (display.innerHTML === "ERROR") {
-          console.log("error: divison by zero");
-          reset();
-        }
-        else {
-          displayArray.splice(0, displayArray.length, "0");
-          number2 = 0;
-          isResultOnDisplay = true;
-          console.log(number1 + number2 + operator);
-        }
-      }
-      if (op.id === "equal") {
-        console.log("equal pressed");
-        operator = null;
+      if (operator === null) {
+        number1 = parseFloat(display.innerHTML);
+        displayArray.splice(0, displayArray.length, "0");
+        console.log("number1 is " + number1);
+        operator = op.id;
+        console.log(operator);
       }
       else {
+        if (!isResultOnDisplay) {
+          number2 = parseFloat(display.innerHTML);
+          console.log("number2 is " + number2);
+          number1 = operate(operator, number1, number2);
+          display.innerHTML = number1;
+          if (display.innerHTML === "ERROR") {
+            console.log("error: divison by zero");
+            reset();
+          }
+          else {
+            displayArray.splice(0, displayArray.length, "0");
+            number2 = 0;
+            isResultOnDisplay = true;
+            console.log(number1 + number2 + operator);
+          }
+        }
         operator = op.id;
+        console.log(operator); 
       }
+      history.innerHTML = `${number1} ${op.innerText}`;
+      display.innerHTML = displayArray.join("");
     }
   }
   )));
@@ -73,6 +86,17 @@ funcOperation.forEach(op => (
     if (op.id === "dot") {
       if (displayArray.indexOf(".") === -1) {
         displayArray.push(".");
+        display.innerHTML = displayArray.join("");
+      }
+    }
+    else if (op.id === "sign-change") {
+      if (parseFloat(display.innerHTML) !== 0) {
+        if (displayArray[0] === "-") {
+          displayArray.shift();
+        }
+        else {
+          displayArray.unshift("-");
+        }
         display.innerHTML = displayArray.join("");
       }
     }
@@ -124,8 +148,9 @@ function operate(op, n1, n2) {
 };
 
 function reset() {
-  displayArray.splice(0, displayArray.length, "0");
+  displayArray.splice(0, displayArray.length);
   display.innerHTML = displayArray.join("");
+  history.innerHTML = displayArray.join("");
   number1 = 0;
   number2 = 0;
   operator = null;

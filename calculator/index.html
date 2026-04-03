@@ -1,36 +1,39 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Calculator</title>
+  <meta charset="UTF-8">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./script.js"></script>
+  <title>Calculator</title>
 </head>
 <body>
   <div class="calculator">
     <div class="display-box">
-      <p id="display">0</p>
+      <span id="history"></span>
+      <span id="display"></span>
     </div>
-    <div class="digits">
-      <button class="digit">1</button>
-      <button class="digit">2</button>
-      <button class="digit">3</button>
-      <button class="digit">4</button>
-      <button class="digit">5</button>
-      <button class="digit">6</button>
-      <button class="digit">7</button>
-      <button class="digit">8</button>
-      <button class="digit">9</button>
-      <button class="digit">0</button>
-    </div>
-    <div class="operators">
-      <button class="operator-math" id="equal">=</button>
-      <button class="operator-math" id="minus">-</button>
-      <button class="operator-math" id="plus">+</button>
-      <button class="operator-math" id="mult">*</button>
-      <button class="operator-math" id="divide">/</button>
-      <button class="operator-func" id="dot">.</button>
-      <button class="operator-func" id="clear">AC</button>
-      <button class="operator-func" id="back">Back</button>
+    <div>
+      <div class="digits">
+        <button class="operator-func" id="sign-change">&mp;</button>
+        <button class="operator-func" id="clear">AC</button>
+        <button class="operator-func" id="back">&#9003;</button>
+        <button class="digit">1</button>
+        <button class="digit">2</button>
+        <button class="digit">3</button>
+        <button class="operator-math" id="divide">&divide;</button>
+        <button class="digit">4</button>
+        <button class="digit">5</button>
+        <button class="digit">6</button>
+        <button class="operator-math" id="mult">&times;</button>
+        <button class="digit">7</button>
+        <button class="digit">8</button>
+        <button class="digit">9</button>
+        <button class="operator-math" id="minus">&minus;</button>
+        <button class="operator-func" id="dot">&middot;</button>
+        <button class="digit">0</button>
+        <button class="operator-math" id="equal">&equals;</button>
+        <button class="operator-math" id="plus">&plus;</button>
+      </div>
     </div>
   </div>
 </body>
