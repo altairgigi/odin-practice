@@ -1,0 +1,127 @@
+:root {
+  --main: #414141;
+  --secondary: #131313; 
+  --accent: #930505;
+  --text: #f5f5f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  padding: 10px 20px;
+  background-color: var(--main);
+}
+
+#content {
+  display: grid;
+  grid-template-areas: "sidebar tasks";
+  grid-template-columns: 20% auto;
+  background-color: var(--secondary);
+}
+
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--main);
+  grid-area: sidebar;
+  padding: 10px 20px;
+  gap: 10px;
+}
+
+#project-list {
+  padding: 0px 20px;
+}
+
+#add-project-button {
+  max-width: 150px;
+  background-color: green;
+  color: white;
+  border-radius: 10px;
+  border: none;
+  padding: 5px;
+}
+
+#add-project-button:hover {
+  background-color: yellow;
+  color: black;
+}
+
+.project {
+  font-family: sans-serif;
+  font-size: 1.2rem;
+}
+
+.active {
+  text-decoration: underline;
+}
+
+#tasks {
+  grid-area: tasks;
+  padding: 10px;
+  gap: 20px;
+}
+
+#task-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 10px 0;
+  gap: 20px;
+}
+
+.task-card {
+  display: grid;
+  background-color: var(--main);
+  border: 2px solid white;
+  padding: 10px;
+  gap: 10px;
+}
+
+#add-task-button {
+  background-color: green;
+  color: white;
+  border-radius: 10px;
+  border: none;
+  padding: 5px 10px;
+}
+
+#add-task-button:hover {
+  background-color: yellow;
+  color: black;
+}
+
+.priority-high {
+  border: 2px solid yellow;
+}
+
+.priority-low {
+  border: 2px solid lime;
+}
+
+.completed {
+  text-decoration: line-through;
+  border: 2px solid gray;
+}
+
+.overdue {
+  border-color: red;
+}
+
+.title {
+  font-family: sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.description {
+  font-family: serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+}

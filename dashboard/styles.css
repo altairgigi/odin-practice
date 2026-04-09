@@ -184,6 +184,13 @@ header span {
   gap: 20px;
 }
 
+.projects-container {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 25px;
+  height: 100%;
+}
+
 .projects {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -256,6 +263,7 @@ header span {
   display: grid;
   grid-template-columns: 30px 1fr;
   align-items: center;
+  gap: 20px;
 }
 
 .user-trend div {
