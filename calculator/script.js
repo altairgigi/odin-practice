@@ -29,7 +29,7 @@ digits.forEach(dig => (
       isResultOnDisplay = false;
     }
   }
-  )));
+)));
 
 
 mathOperation.forEach(op => (
@@ -79,7 +79,7 @@ mathOperation.forEach(op => (
       display.innerHTML = displayArray.join("");
     }
   }
-  )));
+)));
 
 funcOperation.forEach(op => (
   op.addEventListener("click", () => {
@@ -121,7 +121,7 @@ funcOperation.forEach(op => (
       console.log("clear reset");
     }
   }
-  )));
+)));
 
 function operate(op, n1, n2) {
   let result;

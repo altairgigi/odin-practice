@@ -11,10 +11,37 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   color: var(--text);
 }
 
-header {
+dialog {
+  align-self: center;
+  justify-self: center;
+  border: 3px solid var(--secondary);
+  background-color: var(--main);
+  color: var(--text);
+  font-size: 1.2em;
+  padding: 10px;
+}
+
+dialog::backdrop {
+  backdrop-filter: blur(1px);
+}
+
+dialog > form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+dialog button {
+  padding: 2px 5px;
+}
+
+#header {
   display: flex;
   padding: 10px 20px;
   background-color: var(--main);
@@ -25,6 +52,7 @@ header {
   grid-template-areas: "sidebar tasks";
   grid-template-columns: 20% auto;
   background-color: var(--secondary);
+  height: 100dvh;
 }
 
 #sidebar {
@@ -37,21 +65,17 @@ header {
 }
 
 #project-list {
+  display: flex;
+  flex-direction: column;
   padding: 0px 20px;
+  row-gap: 10px;
 }
 
-#add-project-button {
-  max-width: 150px;
-  background-color: green;
-  color: white;
-  border-radius: 10px;
-  border: none;
-  padding: 5px;
-}
-
-#add-project-button:hover {
-  background-color: yellow;
-  color: black;
+.list-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  cursor: pointer;
 }
 
 .project {
@@ -60,9 +84,34 @@ header {
   border: none;
   color: var(--text);
   font-size: 1.2rem;
+  transition: transform 0.3s ease;
 }
 
-.active {
+.project:hover {
+  transform: scale(1.1);
+}
+
+.project-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-project-button, .delete-project-button {
+  border-radius: 10px;
+  border: none;
+  padding: 5px;
+}
+
+#add-project-button {
+  max-width: 150px;
+  background-color: green;
+  color: var(--text);
+  border-radius: 10px;
+  border: none;
+  padding: 5px;
+}
+
+.active > .project {
   text-decoration: underline;
 }
 
@@ -85,17 +134,56 @@ header {
   border: 2px solid white;
   padding: 10px;
   gap: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
-#add-task-button {
-  background-color: green;
-  color: white;
+.task-card:hover {
+  transform: scale(1.05);
+} 
+
+.task-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.task-button {
   border-radius: 10px;
   border: none;
   padding: 5px 10px;
 }
 
-#add-task-button:hover {
+.edit-project-button, .edit {
+  background-color: lightgrey;
+  color: black;
+}
+
+.delete-project-button, .delete {
+  background-color: red;
+  color: black;
+}
+
+#add-task-button {
+  border-radius: 10px;
+  border: none;
+  max-width: 150px;
+  padding: 5px 10px;
+  background-color: green;
+  color: var(--text);
+}
+
+.edit-project-button:hover, .edit:hover {
+  background-color: white;
+  color: black;
+}
+
+.delete-project-button:hover, .delete:hover {
+  background-color: coral;
+  color: black;
+}
+
+#add-project-button:hover, #add-task-button:hover {
   background-color: yellow;
   color: black;
 }
@@ -109,8 +197,12 @@ header {
 }
 
 .completed {
-  text-decoration: line-through;
   border: 2px solid gray;
+}
+
+.completed span {
+  text-decoration: line-through;
+  color: lightgray;
 }
 
 .overdue {
@@ -120,11 +212,44 @@ header {
 .title {
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 1.2em;
 }
 
 .description {
   font-family: 'Times New Roman', Times, serif;
   font-weight: 400;
-  font-size: 1.1rem;
+  font-size: 1em;
+}
+
+.date {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-size: 1em;
+}
+
+@media screen and (max-width: 1280px) {
+  .list-item {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 900px) {
+  #task-container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #content {
+    grid-template-columns: 180px auto;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #task-container{
+    grid-template-columns: 1fr;
+  }
+
+  #content {
+    grid-template-columns: 180px auto;
+  }
 }

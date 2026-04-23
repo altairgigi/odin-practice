@@ -1,5 +1,8 @@
-const CreateTask = (title, description, priority, date, isComplete) => {  
-  let _id = Date.now();
+import { format, parseISO} from "date-fns";
+import { enGB } from "date-fns/locale";
+
+const CreateTask = (title, description, priority, date, isComplete, id = null) => {  
+  let _id = id || crypto.randomUUID();
   let _title = title;
   let _description = description;
   let _priority = priority;
@@ -16,6 +19,11 @@ const CreateTask = (title, description, priority, date, isComplete) => {
 
   const GetDate = () => _date;
 
+  const GetFormattedDate = () => {
+    let parsedDate = parseISO(date);
+    return format(parsedDate, 'PPP', { locale: enGB });
+  };
+
   const SetTitle = (newTitle) => {
     if(newTitle.length > 0) {
       _title = newTitle;
@@ -29,13 +37,13 @@ const CreateTask = (title, description, priority, date, isComplete) => {
   };
 
   const SetPriority = (newPriority) => {
-    if(newPriority != _priority) {
+    if(newPriority !== _priority) {
       _priority = newPriority;
     }
   };
 
   const SetDate = (newDate) => {
-    if(newDate != _date) {
+    if(newDate !== _date) {
       _date = newDate;
     }
   };
@@ -57,6 +65,7 @@ const CreateTask = (title, description, priority, date, isComplete) => {
     GetDescription,
     GetPriority,
     GetDate,
+    GetFormattedDate,
     GetIsComplete,
     SetTitle,
     SetDescription,

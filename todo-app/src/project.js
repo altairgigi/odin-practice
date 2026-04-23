@@ -1,12 +1,12 @@
-const CreateProject = (name) => {
-  let _name = name;
+const CreateProject = (title) => {
+  let _title = title;
   const _tasks = [];
 
-  const GetName = () => name;
+  const GetTitle = () => _title;
 
-  const SetName = (newName) => {
-    if(newName.legth > 0) {
-      _name = newName;
+  const SetTitle = (newTitle) => {
+    if(newTitle.length > 0) {
+      _title = newTitle;
     }
   };
 
@@ -14,18 +14,26 @@ const CreateProject = (name) => {
     _tasks.push(task);
   };
 
-  const RemoveTask = (index) => {
-    _tasks.splice(index);
-  }
+  const RemoveTask = (id) => {
+    const index = _tasks.findIndex(t => t.GetId() === id)
+    if(index !== -1) {
+      _tasks.splice(index, 1);
+    }
+  };
 
   const GetTasks = () => _tasks;
 
+  const GetTask = (id) => {
+    return _tasks.find(t => t.GetId() === id);
+  };
+
   return {
-    GetName,
-    SetName,
+    GetTitle,
+    SetTitle,
     AddTask,
     RemoveTask,
-    GetTasks
+    GetTasks,
+    GetTask
   };
 };
 

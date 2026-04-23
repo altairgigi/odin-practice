@@ -7,12 +7,38 @@
   <title>ToDo App</title>
 </head>
 <body>
-  <header>
+  <dialog id="project-dialog">
+    <form id="project-form" action="" method="dialog">
+      <label for="project-title-input">Title</label>
+      <input id="project-title-input" type="text" name="title" placeholder="title" required>
+      <button class="dialog-cancel" type="button">Cancel</button>
+      <button class="dialog-submit" value="default" type="submit">Submit</button>
+    </form>
+  </dialog>
+  <dialog id="task-dialog">
+    <form id="task-form" action="" method="dialog">
+      <label for="task-title-input">Title</label>
+      <input id="task-title-input" type="text" name="title" placeholder="title" required>
+      <label for="task-description-input">Description</label>
+      <textarea id="task-description-input" name="description" placeholder="description"></textarea>
+      <label for="task-priority-input">Priority</label>
+      <select id="task-priority-input" name="priority">
+        <option value="0">None</option>
+        <option value="1">Low</option>
+        <option value="2">High</option>
+      </select>
+      <label for="task-date-input">Due Date</label>
+      <input id="task-date-input" type="date" name="date" required>
+      <button class="dialog-cancel" type="button">Cancel</button>
+      <button class="dialog-submit" value="default" type="submit">Submit</button>
+    </form>
+  </dialog>
+  <div id="header">
     <h1>To-Do App</h1>
-  </header>
-  <main id="content">
+  </div>
+  <div id="content">
     <div id="sidebar">
-      <h2>Progetti</h2>
+      <h2>Projects</h2>
       <div id="project-list">
       </div>
       <button id="add-project-button">Add New Project</button>
@@ -23,6 +49,6 @@
       </div>
       <button id="add-task-button">Add New Task</button>
     </div>
-  </main>
+  </div>
 </body>
 </html>
