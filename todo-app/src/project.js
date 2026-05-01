@@ -12,6 +12,7 @@ const CreateProject = (title) => {
 
   const AddTask = (task) => {
     _tasks.push(task);
+    _SortTasks();
   };
 
   const RemoveTask = (id) => {
@@ -21,10 +22,19 @@ const CreateProject = (title) => {
     }
   };
 
-  const GetTasks = () => _tasks;
-
   const GetTask = (id) => {
     return _tasks.find(t => t.GetId() === id);
+  };
+
+  const GetTasks = () => _tasks;
+
+  const _SortTasks = () => {
+    _tasks.sort((a, b) => {
+      const dateA = a.GetDate();
+      const dateB = b.GetDate();
+
+      return dateA.localeCompare(dateB);
+    });
   };
 
   return {
@@ -32,8 +42,8 @@ const CreateProject = (title) => {
     SetTitle,
     AddTask,
     RemoveTask,
-    GetTasks,
-    GetTask
+    GetTask,
+    GetTasks
   };
 };
 

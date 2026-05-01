@@ -41,6 +41,7 @@ const Controller = (() => {
     const newProject = CreateProject(data.title);
 
     _projects.push(newProject);
+    _SortProjects();
     _activeProject = newProject;
 
     Storage.Save(_projects);
@@ -51,6 +52,7 @@ const Controller = (() => {
   function EditProject(index, data) {
     const project = _projects[index];
     project.SetTitle(data.title);
+    _SortProjects();
 
     Storage.Save(_projects);
     View.RenderProjectList(_projects, index);
@@ -76,6 +78,15 @@ const Controller = (() => {
 
     View.RenderProjectList(_projects, index);
     View.RenderTaskContainer(_activeProject);
+  };
+
+  function _SortProjects() {
+    _projects.sort((a, b) => {
+      const titleA = a.GetTitle().toLowerCase();
+      const titleB = b.GetTitle().toLowerCase();
+
+      return titleA.localeCompare(titleB);
+    });
   };
 
   function AddTask(data) {
