@@ -1,13 +1,22 @@
-This repo contains a number of exercises developed during The Odin Projects.
+# Odin Practice
+This repository contains various exercises developed for practice during The Odin Project. I’ve made these resources public to provide fellow learners with a point of reference and a basis for technical comparison.
 
-## Calculator
-A simple calculator in JavaScript with some CSS to style it in a minimal yet effective way.
+## Contents
+### Calculator
+A simple calculator in JavaScript with some minimal CSS and support to all the basic functions and operators.
 
-## Dashboard
+### Dashboard
 A sample admin dashboard with a navigation sidebar, an header with profie information and a main section with cards all styled with grid.
 
-## To-Do App
-A JavaScript to-do list manager with minimal CSS styling which allows for the creation and deletion of multiple lists and tasks with completion setting and the option to set due date and priority.
+### To-Do App
+A JavaScript to-do list manager with minimal CSS styling which allows for the creation and deletion of multiple lists and tasks with completion setting and the option to set due date and priority. The app is built with modules and webpack.
 
-## Weather App
-A basic weather app with minimal CSS made with WeatherAPI.
+### Weather App
+A basic weather app with minimal CSS that shows informations like temperature, wind speed and direction, sky condition and two-day forecast. The app is built with WeatherAPI.
+
+## Instructions
+The files can be downloaded in bulk or singularly. Each folder is independent from the others and has everything needed to run separately.
+The basic requirements are `npm` and `WebPack` for the JavaScript projects and `Jest` for the projects with tests. Every other dependency should be handled smoothly by WebPack.
+
+## License
+[GPL3.0](https://choosealicense.com/licenses/gpl-3.0/)
