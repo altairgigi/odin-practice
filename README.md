@@ -19,4 +19,4 @@ The files can be downloaded in bulk or singularly. Each folder is independent fr
 The basic requirements are `npm` and `WebPack` for the JavaScript projects and `Jest` for the projects with tests. Every other dependency should be handled smoothly by WebPack.
 
 ## License
-[GPL3.0](https://choosealicense.com/licenses/gpl-3.0/)
+[MIT](https://opensource.org/license/MIT)
