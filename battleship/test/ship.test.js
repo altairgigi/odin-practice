@@ -5,7 +5,7 @@ describe('ship', () => {
   let ship;
 
   beforeEach(() => {
-    ship = new Ship(3);
+    ship = new Ship("cruiser", 3);
   });
 
   it('should should return false if the ship was created correctly', () => {

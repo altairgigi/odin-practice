@@ -1,9 +1,11 @@
 class Ship {
+  _name;
   _length;
   _hits;
   _isSunk;
 
-  constructor(length) {
+  constructor(name, length) {
+    this._name = name;
     this._length = length;
     this._hits = 0;
     this._isSunk = false;
@@ -16,6 +18,10 @@ class Ship {
   }
 
   isSunk = () => this._isSunk;
+
+  getName = () => this._name;
+
+  getLength = () => this._length;
 
 }
 
