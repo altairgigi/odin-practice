@@ -1,4 +1,4 @@
-import { Ship } from '../src/ship.js'
+import { Ship } from './ship.js'
 
 class Board {
   _matrix;
@@ -41,7 +41,7 @@ class Board {
     
     for(let r = 0; r < 10; r++) {
       for(let c = 0; c < 10; c++) {
-        if(this._matrix[r][c] = "miss") {
+        if(this._matrix[r][c] === "miss") {
           missedAttacks.push([r, c]);
         }
       }
