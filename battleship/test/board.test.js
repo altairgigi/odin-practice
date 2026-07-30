@@ -35,7 +35,7 @@ describe('gameboard', () => {
   it('should record missing attacks', () => {
     gameboard.launchAttack(5, 5);
 
-    expect(gameboard.getMissedAttacks()).toContainEqual([5, 5]);
+    expect(gameboard.getCellsAttacked()).toContainEqual([5, 5]);
   })
 
   it('should return false is some ships are still afloat and true if all are sunk', () => {

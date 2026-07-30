@@ -13,7 +13,7 @@ describe('player', () => {
   it('should allow a bot player to make a random attack on an enemy board', () => {
     botPlayer.takeTurn(enemyBoard);
 
-    expect(enemyBoard.getMissedAttacks().length).toBe(1);
+    expect(enemyBoard.getCellsAttacked().length).toBe(1);
   })
 
   it('should take 100 attacks without hitting the same place twice', () => {
@@ -21,6 +21,6 @@ describe('player', () => {
       botPlayer.takeTurn(enemyBoard);
     }
 
-    expect(enemyBoard.getMissedAttacks().length).toBe(100);
+    expect(enemyBoard.getCellsAttacked().length).toBe(100);
   })
 })

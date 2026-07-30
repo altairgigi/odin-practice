@@ -2,32 +2,27 @@ import { Board } from "./board.js";
 
 class Player {
   _type;
-  _attacksLaunched;
 
   constructor(type) {
     this._type = type;
-    this._attacksLaunched = [];
   }
 
-  takeTurn(enemyBoard) {
+  takeTurn(enemyBoard, r = null, c = null) {
+    let row = r;
+    let col = c;
+
     if(this._type === "bot") {
-      let row, col;
-      let alreadyAttacked = true
-
-      while(alreadyAttacked) {
-        row = Math.floor(Math.random() * 10);
-        col = Math.floor(Math.random() * 10);
-
-        alreadyAttacked = this._attacksLaunched.some((coord) => 
-          coord[0] === row && coord[1] === col);
-      }
-
-      this._attacksLaunched.push([row, col]);
-
-      enemyBoard.launchAttack(row, col);
+      do{
+        row = Math.floor(Math.random() * 10)
+        col = Math.floor(Math.random() * 10)
+      }while(enemyBoard.isCellEmpty === false)
     }
+
+    return enemyBoard.launchAttack(row, col);
   }
   
+  getType = () => this._type;
+
 }
 
 export { Player };

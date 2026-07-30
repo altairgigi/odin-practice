@@ -1,0 +1,99 @@
+import { Board } from "./board";
+import { Player } from "./player";
+import { Ship } from "./ship";
+
+const fleet = [
+  {name: 'carrier', length: 5},
+  {name: 'battleship', length: 4},
+  {name: 'cruiser', length: 3},
+  {name: 'submarine', length: 3},
+  {name: 'destroyer', length: 2}
+]
+
+class Game {
+  _activePlayer;
+  _activeBoard;
+  _winner;
+
+  constructor() {
+    this.playerBoard = new Board();
+    this.botBoard = new Board();
+
+    this.humanPlayer = new Player('human');
+    this.botPlayer = new Player('bot');
+
+    this._activePlayer = this.humanPlayer;
+    this._activeBoard = this.botBoard;
+
+    this.playerFleet = [...fleet];
+
+    this._winner = null;
+  }
+
+  placePlayerShip = (shipName, r, c, orientation) => {
+    const shipData = this.playerFleet.find(ship => ship.name === shipName);
+
+    if(!shipData) {
+      return false;
+    }
+
+    const newShip = new Ship(shipData.name, shipData.length);
+
+    const success = this.playerBoard.placeShip(newShip, r, c, orientation);
+
+    if(success) {
+      this.playerFleet = this.playerFleet.filter(ship => ship.name !== shipName)
+      return true;
+    }
+
+    return false;
+  }
+
+  populateBotBoard = () => {
+    fleet.forEach(ship => {
+      const newShip = new Ship(ship.name, ship.length)
+
+      let placed = false;
+
+      while(!placed) {
+        let r = Math.floor(Math.random() * 10);
+        let c = Math.floor(Math.random() * 10);
+        let orientation = Math.random() < 0.5 ? 'horizontal' : 'vertical';
+
+        placed = this.botBoard.placeShip(newShip, r, c, orientation);
+      }
+    });
+  }
+
+  playTurn = (r, c) => {
+    let hit = this._activeBoard.launchAttack(r, c);
+
+    if(hit) {
+      if(this._activeBoard.allSunk()) {
+        this._winner = this._activePlayer;
+      }
+    }
+    else {
+      if(this._activePlayer.getType() === 'human') {
+        this._activePlayer = this.botPlayer;
+        this._activeBoard = this.playerBoard;
+      }
+      else {
+        this._activePlayer = this.humanPlayer;
+        this._activeBoard = this.botBoard;
+      }
+    }
+  }
+
+  isGameOver = () => this._winner != null;
+
+  getActivePlayer = () => this._activePlayer;
+
+  getActiveBoard = () => this._activeBoard;
+
+  getAvailableShips = () => this.playerFleet;
+
+  getWinner = () => this._winner;
+}
+
+export { Game };
