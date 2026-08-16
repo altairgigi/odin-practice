@@ -1,12 +1,118 @@
-import { useState } from 'react'
-import './data/defaultData.js'
-import './styles/styles.css'
+import { useState } from 'react';
+import { defaultData } from './data/defaultData';
+import { GeneralInfo } from './components/GeneralInfo';
+import { Education } from './components/Education';
+import { Experience } from './components/Experience';
+import { Skills } from './components/Skills';
+import { CvPreview } from './components/CvPreview';
+import './styles/styles.css';
 
 function App() {
   const [cvData, setCvData] = useState(defaultData);
 
+  const changeGeneralInfo = (e) => {
+    const { name, value } = e.target;
+    setCvData((previousData) => ({
+      ...previousData,
+      generalInfo: {
+        ...previousData.generalInfo,
+        [name]: value
+      },
+    }));
+  };
+
+  const addEducation = () => {
+    const newEducation = {
+      id: crypto.randomUUID(),
+      school: "School/University",
+      title: "Title",
+      dateTo: "01/01/1970",
+      dateFrom: "01/01/1970",
+      grade: "0"
+    };
+
+    setCvData((previousData) => ({
+      ...previousData,
+      education: [...previousData.education, newEducation]
+    }));
+  };
+
+  const changeEducation = (id, name, newValue) => {
+    setCvData((previousData) => ({
+      ...previousData,
+      education: previousData.education.map((item) => {
+        if(item.id === id) {
+          return {...item, [name]: newValue}
+        }
+        return item;
+      })
+    }));
+  };
+
+  const deleteEducation = (idToDelete) => {
+    setCvData((previousData) => ({
+      ...previousData,
+      education: previousData.education.filter((item) => item.id != idToDelete)
+    }));
+  };
+
+  const addExperience = () => {
+    const newExperience = {
+      id: crypto.randomUUID(),
+      company: "Company",
+      role: "Role",
+      description: "Description",
+      dateTo: "01/01/1970",
+      dateFrom: "01/01/1970",
+    };
+
+    setCvData((previousData) => ({
+      ...previousData,
+      education: [...previousData.education, newExperience]
+    }));
+  };
+
+  const changeExperience = (id, name, newValue) => {
+    setCvData((previousData) => ({
+      ...previousData,
+      exxperience: previousData.exxperience.map((item) => {
+        if(item.id === id) {
+          return {...item, [name]: newValue}
+        }
+        return item;
+      })
+    }));
+  };
+
+  const deleteExperience = (idToDelete) => {
+    setCvData((previousData) => ({
+      ...previousData,
+      experience: previousData.experience.filter((item) => item.id != idToDelete)
+    }));
+  };
+
+  const addSkill = (skillText) => {
+    const newSkill = {
+      id: crypto.randomUUID(),
+      skill : skillText
+    };
+
+    setCvData((previousData) => ({
+      ...previousData,
+      skills: [...previousData.skills, newSkill]
+    }));
+  };
+
+  const deleteSkill = (idToDelete) => {
+    setCvData((previousData) => ({
+      ...previousData,
+      skills: previousData.skills.filter((item) => item.id != idToDelete)
+    }));
+  };
+
   return (
     <div className='container'>
+      <h1>Curriculum Vitae</h1>
       <div className='form-column'>
         <GeneralInfo
           data={cvData.generalInfo}
@@ -36,3 +142,5 @@ function App() {
     </div>
   );
 }
+
+export { App };

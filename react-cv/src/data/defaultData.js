@@ -14,21 +14,24 @@ export const defaultData = {
       school: "Politecnico di Milano",
       title: "Laurea Magistrale in Ingegneria Informatica",
       dateBegin: "2022",
-      dateEnd: "2020"
+      dateEnd: "2020",
+      grade: "110 e lode"
     },
     {
       id: "edu_2",
       school: "Università degli Studi di Milano",
       title: "Laurea in Informatica",
       dateBegin: "2020",
-      dateEnd: "2017"
+      dateEnd: "2017",
+      grade: "107"
     },
     {
       id: "edu_3",
       school: "Istituto Tecnico Industriale 'G. Marconi'",
       title: "Tecnico Informatico",
       dateBegin: "2012",
-      dateEnd: "2017"
+      dateEnd: "2017",
+      grade: "77"
     }
   ],
 
@@ -48,6 +51,29 @@ export const defaultData = {
       description: "Creazione e manutenzione di siti web con HTML e CSS e applicativi web based in JavaScript",
       dateBegin: "08/2022",
       dateEnd: "02/2023"
+    }
+  ],
+
+  skills: [
+    {
+      id: "ski_1",
+      skill: "HTML/CSS"
+    },
+    {
+      id: "ski_2",
+      skill: "JavaScript/TypeScript"
+    },
+    {
+      id: "ski_3",
+      skill: "React"
+    },
+    {
+      id: "ski_4",
+      skill: "Node.js"
+    },
+    {
+      id: "ski_5",
+      skill: "Docker"
     }
   ]
 };
