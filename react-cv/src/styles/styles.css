@@ -1,0 +1,97 @@
+@charset "UTF-8";
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --white: #fff;
+  --black: #212121;
+  --primary: #3b458d;
+  --secondary: #f8f9fa;
+  --accent: #2ababa;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+}
+
+header > span {
+  font-weight: 900;
+  font-size: 3rem;
+  color: var(--black)
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--black);
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--black);
+}
+
+header {
+  max-height: 80px;
+  border-bottom: var(--primary) solid 2px;
+  background-color: var(--secondary);
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: fit-content;
+}
+
+.forms-column, .preview-column, .preview-cv {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-column .preview-general-info {
+  display: flex;
+  background-color: var(--secondary);
+}
+
+.preview-column .preview-skills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.preview-column .education-entry, .preview-column .experience-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-column .skill-entry {
+  border-radius: 30px;
+  background-color: var(--accent);
+  padding: 10px;
+  text-align: center;
+}

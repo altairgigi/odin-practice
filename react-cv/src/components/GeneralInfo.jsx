@@ -37,9 +37,9 @@ export function GeneralInfo({data, onChange}) {
 
         <input 
           type="text"
-          name="Address"
+          name="address"
           placeholder="Address"
-          value={data.Address || ''}
+          value={data.address || ''}
           onChange={onChange}
         />
         

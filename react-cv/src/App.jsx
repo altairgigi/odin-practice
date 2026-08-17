@@ -5,7 +5,6 @@ import { Education } from './components/Education';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { CvPreview } from './components/CvPreview';
-import './styles/styles.css';
 
 function App() {
   const [cvData, setCvData] = useState(defaultData);
@@ -68,14 +67,14 @@ function App() {
 
     setCvData((previousData) => ({
       ...previousData,
-      education: [...previousData.education, newExperience]
+      experience: [...previousData.experience, newExperience]
     }));
   };
 
   const changeExperience = (id, name, newValue) => {
     setCvData((previousData) => ({
       ...previousData,
-      exxperience: previousData.exxperience.map((item) => {
+      exxperience: previousData.experience.map((item) => {
         if(item.id === id) {
           return {...item, [name]: newValue}
         }
@@ -111,32 +110,35 @@ function App() {
   };
 
   return (
-    <div className='container'>
-      <h1>Curriculum Vitae</h1>
-      <div className='form-column'>
-        <GeneralInfo
-          data={cvData.generalInfo}
-          onChange={changeGeneralInfo}
-        />
-        <Education
-          data={cvData.education}
-          onAdd={addEducation}
-          onChange={changeEducation}
-          onDelete={deleteEducation}
-        />
-        <Experience
-          data={cvData.experience}
-          onAdd={addExperience}
-          onChange={changeExperience}
-          onDelete={deleteExperience}
-        />
-        <Skills
-          data={cvData.skills}
-          onAdd={addSkill}
-          onDelete={deleteSkill}
-        />
-      </div>
-      <div className='preview-column'>
+    <div className='app'>
+      <header>
+        <span>Curriculum App</span>
+      </header>
+      <div className='wrapper'>
+        <div className='forms-column'>
+          <GeneralInfo
+            data={cvData.generalInfo}
+            onChange={changeGeneralInfo}
+          />
+          <Education
+            data={cvData.education}
+            onAdd={addEducation}
+            onChange={changeEducation}
+            onDelete={deleteEducation}
+          />
+          <Experience
+            data={cvData.experience}
+            onAdd={addExperience}
+            onChange={changeExperience}
+            onDelete={deleteExperience}
+          />
+          <Skills
+            data={cvData.skills}
+            onAdd={addSkill}
+            onDelete={deleteSkill}
+          />
+        </div>
+        
         <CvPreview data={cvData} />
       </div>
     </div>

@@ -11,35 +11,35 @@ export function Experience({data, onAdd, onChange, onDelete}) {
               name="company"
               placeholder="Company"
               value={item.company || ''}
-              onChange={(e) = onChange(item.id, e.target.name, e.target.value)}
+              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
             />
             <input
               type="text"
               name="role"
               placeholder="Role"
               value={item.role || ''}
-              onChange={(e) = onChange(item.id, e.target.name, e.target.value)}
+              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
             />
             <input
               type="text"
               name="description"
               placeholder="Description"
               value={item.description || ''}
-              onChange={(e) = onChange(item.id, e.target.name, e.target.value)}
+              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
             />
             <input
               type="date"
               name="dateFrom"
               placeholder="From"
               value={item.dateFrom || ''}
-              onChange={(e) = onChange(item.id, e.target.name, e.target.value)}
+              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
             />
             <input
               type="date"
               name="dateTo"
               placeholder="To"
               value={item.dateTo || ''}
-              onChange={(e) = onChange(item.id, e.target.name, e.target.value)}
+              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
             />
             <button type="button" className="delete-entry-button" onClick={() => onDelete(item.id)}>
               Delete
