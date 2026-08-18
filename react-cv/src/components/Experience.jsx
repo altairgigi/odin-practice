@@ -5,42 +5,58 @@ export function Experience({data, onAdd, onChange, onDelete}) {
 
       {data.map((item) => {
         return (
-          <div key={item.id} className="experience-entry">
-            <input
-              type="text"
-              name="company"
-              placeholder="Company"
-              value={item.company || ''}
-              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
-            />
-            <input
-              type="text"
-              name="role"
-              placeholder="Role"
-              value={item.role || ''}
-              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
-            />
-            <input
-              type="text"
-              name="description"
-              placeholder="Description"
-              value={item.description || ''}
-              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
-            />
-            <input
-              type="date"
-              name="dateFrom"
-              placeholder="From"
-              value={item.dateFrom || ''}
-              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
-            />
-            <input
-              type="date"
-              name="dateTo"
-              placeholder="To"
-              value={item.dateTo || ''}
-              onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
-            />
+          <div key={item.id} className="experience-entry margin">
+            <div className="form-field">
+              <label>Role</label>
+              <input
+                type="text"
+                name="role"
+                value={item.role || ''}
+                onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+              />
+            </div>
+
+            <div className="form-field">
+              <label>Company</label>
+              <input
+                type="text"
+                name="company"
+                value={item.company || ''}
+                onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+              />
+            </div>
+
+            <div className="form-field">
+              <label>Description</label>
+              <textarea
+                name="description"
+                value={item.description || ''}
+                onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+              />
+            </div>
+
+            <div className="form-dates">
+              <div className="form-field">
+                <label>From</label>
+                  <input
+                  type="date"
+                  name="dateBegin"
+                  value={item.dateBegin || ''}
+                  onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                />
+              </div>
+
+              <div className="form-field">
+                <label>To</label>
+                <input
+                  type="date"
+                  name="dateEnd"
+                  value={item.dateEnd || ''}
+                  onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                />
+              </div>
+            </div>
+            
             <button type="button" className="delete-entry-button" onClick={() => onDelete(item.id)}>
               Delete
             </button>

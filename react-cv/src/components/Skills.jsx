@@ -14,18 +14,20 @@ export function Skills({data, onAdd, onDelete}) {
     <div className="skills-form">
       <h2>Skills</h2>
 
-      {data.map((item) => {
-        return (
-          <div key={item.id} className="skill-entry">
-            <span className="skill-info">{item.skill}</span>
-            <button type="button" className="delete-entry-button" onClick={() => onDelete(item.id)}>
-              X
-            </button>
-          </div>
-        );
-      })}
+      <div className="skills-list margin">
+        {data.map((item) => {
+          return (
+            <div key={item.id} className="skill-entry">
+              <span className="skill-info">{item.skill}</span>
+              <button type="button" className="delete-entry-button" onClick={() => onDelete(item.id)}>
+                X
+              </button>
+            </div>
+          );
+        })}
+      </div>
 
-      <div className="skill-form">
+      <div className="skill-form margin">
         <input
           type="text"
           name="skill"

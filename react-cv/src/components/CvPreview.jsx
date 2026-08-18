@@ -4,16 +4,32 @@ export function CvPreview({data}) {
     window.print();
   };
 
+  const formatDate = (dateRaw) => {
+    if (!dateRaw) {
+      return "";
+    }
+
+    const [year, month, day] = dateRaw.split('-');
+
+    if (!year || !month || !day) {
+      return dateRaw;
+    }
+
+    return `${day}/${month}/${year}`;
+  }
+
   return (
-    <div className='preview-column'>
-      <div className="preview-cv">
-        <h1>Curriculum Vitae</h1>
+    <div className="preview-column">
+      <div className="preview-cv printable">
         <div className="preview-section preview-general-info">
-          <span className="preview-name">{data.generalInfo.firstName} {data.generalInfo.lastName}</span>
-          <span className="preview-info-email">Email: {data.generalInfo.email}</span>
-          <span className="preview-info-phone">Phone: {data.generalInfo.phone}</span>
-          <span className="preview-info-address">
-            Address: {data.generalInfo.address} {data.generalInfo.city}
+          <h1 className="cv-name">{data.generalInfo.firstName} {data.generalInfo.lastName}</h1>
+          <h3>Description</h3>
+          <span className="cv-info-description">{data.generalInfo.description}</span>
+          <h3>Contacts</h3>
+          <span className="cv-info-email"><strong>Email:</strong> {data.generalInfo.email}</span>
+          <span className="cv-info-phone"><strong>Phone:</strong> {data.generalInfo.phone}</span>
+          <span className="cv-info-address">
+            <strong>Address:</strong> {data.generalInfo.address}, {data.generalInfo.city}
           </span>
         </div>
         <div className="preview-section">
@@ -23,9 +39,9 @@ export function CvPreview({data}) {
             return (
               <div key={item.id} className="education-entry">
                 <h3 className="education-title">{item.title}</h3>
-                <span className="education-school">{item.school}</span>
-                <span className="education-date">{item.dateFrom} - {item.dateTo}</span>
-                <span className="education-grade">{item.grade}</span>
+                <span className="education-school">Presso {item.school}</span>
+                <span className="education-date">{formatDate(item.dateBegin)} - {formatDate(item.dateEnd)}</span>
+                <span className="education-grade">Voto finale: {item.grade}</span>
               </div>
             );
           })}
@@ -37,8 +53,8 @@ export function CvPreview({data}) {
             return (
               <div key={item.id} className="experience-entry">
                 <h3 className="experience-role">{item.role}</h3>
-                <span className="experience-company">{item.company}</span>
-                <span className="experience-date">{item.dateFrom} - {item.dateTo}</span>
+                <span className="experience-company">Presso {item.company}</span>
+                <span className="experience-date">{formatDate(item.dateBegin)} - {formatDate(item.dateEnd)}</span>
                 <span className="experience-description">{item.description}</span>
               </div>
             );
@@ -59,7 +75,7 @@ export function CvPreview({data}) {
         </div>
       </div>
       
-      <div className="cv-button">
+      <div className="cv-button no-print">
         <button type='button' className="print-button" onClick={handlePrint}>
           Print / Save
         </button>

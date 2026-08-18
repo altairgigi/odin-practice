@@ -1,4 +1,5 @@
 @charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 * {
   margin: 0;
@@ -9,14 +10,15 @@
   --white: #fff;
   --black: #212121;
   --primary: #3b458d;
-  --secondary: #f8f9fa;
-  --accent: #2ababa;
+  --secondary: #c6e2fd;
+  --accent: #29afdb;
 }
 
 body {
   display: flex;
   flex-direction: column;
   background-color: var(--white);
+  font-family: "Roboto", sans-serif;
 }
 
 header > span {
@@ -51,20 +53,101 @@ span {
 
 header {
   max-height: 80px;
-  border-bottom: var(--primary) solid 2px;
-  background-color: var(--secondary);
+  border-bottom: var(--black) solid 2px;
+  background-color: var(--primary);
+}
+
+header > span {
+  color: var(--white)
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button {
+  padding: 1%;
+  border-radius: 10px;
+  border: none;
+}
+
+button:hover {
+  cursor: pointer;
 }
 
 .wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: fit-content;
+  grid-template-columns: 1fr 1.5fr;
+  height: 100vh;
 }
 
 .forms-column, .preview-column, .preview-cv {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.forms-column, .preview-column .preview-section {
+  padding: 0 10px;
+}
+
+.forms-column {
+  border-right: var(--black) solid 1px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.forms-column > div {
+  max-width: 90%;
+}
+
+.education-form, .experience-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-list {
+  display: flex;
+  gap: 1%;
+}
+
+.margin {
+  margin-bottom: 10px;
+}
+
+.forms-column .skill-entry {
+  display: flex;
+  border-radius: 30px;
+  border: var(--black) 1px solid;
+  align-items: center;
+  padding: 5px;
+  gap: 2px;
+}
+
+.forms-column .education-entry, .forms-column .experience-entry {
+  padding: 10px;
+  border-bottom: var(--primary) solid 1px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+.form-dates {
+  display: flex;
+  gap: 50px;
+}
+
+.delete-entry-button {
+  background-color: red;
+  max-width: fit-content;
+}
+
+.add-entry-button {
+  background-color: limegreen;
+  max-width: fit-content;
 }
 
 .preview-section {
@@ -76,6 +159,7 @@ header {
 .preview-column .preview-general-info {
   display: flex;
   background-color: var(--secondary);
+  padding-bottom: 10px;
 }
 
 .preview-column .preview-skills {
@@ -90,8 +174,38 @@ header {
 }
 
 .preview-column .skill-entry {
+  display: flex;
   border-radius: 30px;
   background-color: var(--accent);
   padding: 10px;
-  text-align: center;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.preview-column .skill-entry span {
+  font-weight: 700;
+  max-width: fit-content;
+}
+
+.experience-date, .education-date {
+  font-style: italic;
+}
+
+.print-button {
+  background-color: yellow;
+}
+
+@media print
+{    
+  .no-print, .no-print * {
+    display: none !important;
+  }
+
+  .printable {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
 }

@@ -2,10 +2,11 @@ export const defaultData = {
   generalInfo: {
     firstName: "Mario",
     lastName: "Rossi",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit.",
     email: "mariorossi98@gmail.com",
     phone: "+39 1234 56789",
     address: "Corso Italia, 181",
-    city: "Milano"
+    city: "Milano (MI)"
   },
 
   education: [
@@ -13,24 +14,24 @@ export const defaultData = {
       id: "edu_1",
       school: "Politecnico di Milano",
       title: "Laurea Magistrale in Ingegneria Informatica",
-      dateBegin: "2022",
-      dateEnd: "2020",
+      dateBegin: '2020-10-01',
+      dateEnd: "2022-08-01",
       grade: "110 e lode"
     },
     {
       id: "edu_2",
       school: "Università degli Studi di Milano",
       title: "Laurea in Informatica",
-      dateBegin: "2020",
-      dateEnd: "2017",
+      dateBegin: "2020-10-01",
+      dateEnd: "2017-10-01",
       grade: "107"
     },
     {
       id: "edu_3",
       school: "Istituto Tecnico Industriale 'G. Marconi'",
-      title: "Tecnico Informatico",
-      dateBegin: "2012",
-      dateEnd: "2017",
+      title: "Diploma di Tecnico Informatico",
+      dateBegin: "2012-09-01",
+      dateEnd: "2017-07-01",
       grade: "77"
     }
   ],
@@ -41,7 +42,7 @@ export const defaultData = {
       company: "WeDev Srl",
       role: "Junior Fullstack Developer",
       description: "Sviluppo e manutenzione di applicativi web JavaScript con React e Node.js",
-      dateBegin: "02/2023",
+      dateBegin: "2023-02-01",
       dateEnd: "In corso"
     },
     {
@@ -49,8 +50,8 @@ export const defaultData = {
       company: "WeDev Srl",
       role: "Stagista Web Developer",
       description: "Creazione e manutenzione di siti web con HTML e CSS e applicativi web based in JavaScript",
-      dateBegin: "08/2022",
-      dateEnd: "02/2023"
+      dateBegin: "2022-02-01",
+      dateEnd: "2023-02-01"
     }
   ],
 
@@ -61,7 +62,7 @@ export const defaultData = {
     },
     {
       id: "ski_2",
-      skill: "JavaScript/TypeScript"
+      skill: "JavaScript"
     },
     {
       id: "ski_3",

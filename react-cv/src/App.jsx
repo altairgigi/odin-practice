@@ -74,7 +74,7 @@ function App() {
   const changeExperience = (id, name, newValue) => {
     setCvData((previousData) => ({
       ...previousData,
-      exxperience: previousData.experience.map((item) => {
+      experience: previousData.experience.map((item) => {
         if(item.id === id) {
           return {...item, [name]: newValue}
         }
@@ -111,11 +111,11 @@ function App() {
 
   return (
     <div className='app'>
-      <header>
+      <header className='no-print'>
         <span>Curriculum App</span>
       </header>
       <div className='wrapper'>
-        <div className='forms-column'>
+        <div className='forms-column no-print'>
           <GeneralInfo
             data={cvData.generalInfo}
             onChange={changeGeneralInfo}
