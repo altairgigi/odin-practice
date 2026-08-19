@@ -2,7 +2,7 @@ export const defaultData = {
   generalInfo: {
     firstName: "Mario",
     lastName: "Rossi",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit.",
+    description: "Sviluppatore Full-Stack con oltre 4 anni di esperienza nella progettazione e scalabilità di applicazioni web moderne. Specializzato nell'ecosistema JavaScript, realizzo backend efficienti con Node.js e interfacce dinamiche con React. Esperto nell'uso di Docker per l'ottimizzazione dei processi di deployment e containerizzazione.",
     email: "mariorossi98@gmail.com",
     phone: "+39 1234 56789",
     address: "Corso Italia, 181",
@@ -16,6 +16,7 @@ export const defaultData = {
       title: "Laurea Magistrale in Ingegneria Informatica",
       dateBegin: '2020-10-01',
       dateEnd: "2022-08-01",
+      ongoing: false,
       grade: "110 e lode"
     },
     {
@@ -24,6 +25,7 @@ export const defaultData = {
       title: "Laurea in Informatica",
       dateBegin: "2020-10-01",
       dateEnd: "2017-10-01",
+      ongoing: false,
       grade: "107"
     },
     {
@@ -32,6 +34,7 @@ export const defaultData = {
       title: "Diploma di Tecnico Informatico",
       dateBegin: "2012-09-01",
       dateEnd: "2017-07-01",
+      ongoing: false,
       grade: "77"
     }
   ],
@@ -43,7 +46,8 @@ export const defaultData = {
       role: "Junior Fullstack Developer",
       description: "Sviluppo e manutenzione di applicativi web JavaScript con React e Node.js",
       dateBegin: "2023-02-01",
-      dateEnd: "In corso"
+      dateEnd: "",
+      ongoing: true
     },
     {
       id: "exp_2",
@@ -51,7 +55,8 @@ export const defaultData = {
       role: "Stagista Web Developer",
       description: "Creazione e manutenzione di siti web con HTML e CSS e applicativi web based in JavaScript",
       dateBegin: "2022-02-01",
-      dateEnd: "2023-02-01"
+      dateEnd: "2023-02-01",
+      ongoing: false
     }
   ],
 
@@ -75,6 +80,14 @@ export const defaultData = {
     {
       id: "ski_5",
       skill: "Docker"
+    },
+    {
+      id: "ski_6",
+      skill: "CI/CD"
+    },
+    {
+      id: "ski_7",
+      skill: "GitLab"
     }
   ]
 };

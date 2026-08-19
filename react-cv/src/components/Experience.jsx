@@ -5,7 +5,7 @@ export function Experience({data, onAdd, onChange, onDelete}) {
 
       {data.map((item) => {
         return (
-          <div key={item.id} className="experience-entry margin">
+          <div key={item.id} className="experience-entry margin-bottom-10">
             <div className="form-field">
               <label>Role</label>
               <input
@@ -53,6 +53,15 @@ export function Experience({data, onAdd, onChange, onDelete}) {
                   name="dateEnd"
                   value={item.dateEnd || ''}
                   onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                />
+              </div>
+
+              <div className="form-field">
+                <label>Ongoing</label>
+                <input 
+                  type="checkbox"
+                  name="ongoing"
+                  onChange={(e) => onChange(item.id, e.target.name, e.target.checked)}
                 />
               </div>
             </div>

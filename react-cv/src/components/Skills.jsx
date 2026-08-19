@@ -14,7 +14,7 @@ export function Skills({data, onAdd, onDelete}) {
     <div className="skills-form">
       <h2>Skills</h2>
 
-      <div className="skills-list margin">
+      <div className="skills-list margin-bottom-10">
         {data.map((item) => {
           return (
             <div key={item.id} className="skill-entry">
@@ -27,7 +27,7 @@ export function Skills({data, onAdd, onDelete}) {
         })}
       </div>
 
-      <div className="skill-form margin">
+      <div className="skill-form margin-bottom-10">
         <input
           type="text"
           name="skill"
