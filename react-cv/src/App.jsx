@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { defaultData } from './data/defaultData';
 import { GeneralInfo } from './components/GeneralInfo';
 import { Education } from './components/Education';
@@ -6,8 +6,17 @@ import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { CvPreview } from './components/CvPreview';
 
+const DATA_KEY = "CvData"
+
 function App() {
-  const [cvData, setCvData] = useState(defaultData);
+  const [cvData, setCvData] = useState(() => {
+    const storedData = localStorage.getItem(DATA_KEY);
+    return storedData ? JSON.parse(storedData) : defaultData;
+  });
+
+  useEffect(() => {
+    localStorage.setItem(DATA_KEY, JSON.stringify(cvData))
+  }, [cvData]);
 
   const changeGeneralInfo = (e) => {
     const { name, value } = e.target;
