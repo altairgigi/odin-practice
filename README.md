@@ -14,6 +14,12 @@ A JavaScript to-do list manager with minimal CSS styling which allows for the cr
 ### Weather App
 A basic weather app with minimal CSS that shows informations like temperature, wind speed and direction, sky condition and two-day forecast. The app is built with WeatherAPI.
 
+### Battleship
+A full JavaScript implementation of the classic battleship game. Still WIP.
+
+### React CV
+An app to create and edit your own resume in React with Vite made to practice with states, effetcs and API calls. 
+
 ## Instructions
 The files can be downloaded in bulk or singularly. Each folder is independent from the others and has everything needed to run separately.
 The basic requirements are `npm` and `WebPack` for the JavaScript projects and `Jest` for the projects with tests. Every other dependency should be handled smoothly by WebPack.

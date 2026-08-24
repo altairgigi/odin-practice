@@ -1,3 +1,5 @@
+import { SchoolNameInput } from "./SchoolNameInput";
+
 export function Education({data, onAdd, onChange, onDelete}) {
   return (
     <div className="education-form">
@@ -6,15 +8,11 @@ export function Education({data, onAdd, onChange, onDelete}) {
       {data.map((item) => {
         return (
           <div key={item.id} className="education-entry margin-bottom-10">
-            <div className="form-field">
-              <label>School/University Name</label>
-              <input
-                type="text"
-                name="school"
-                value={item.school || ''}
-                onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
-              />
-            </div>
+            <SchoolNameInput
+              key={item.id}
+              item={item}
+              onChange={onChange}
+            />
 
             <div className="form-field">
               <label>Title</label>
