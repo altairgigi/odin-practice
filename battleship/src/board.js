@@ -59,22 +59,12 @@ class Board {
     return ship.isSunk();
   });
 
-  getCellsAttacked = () => {
-    let cellsAttacked = [];
-    
-    for(let r = 0; r < 10; r++) {
-      for(let c = 0; c < 10; c++) {
-        if(this._matrix[r][c] === "miss" || this._matrix[r][c] === "hit") {
-          cellsAttacked.push([r, c]);
-        }
-      }
-    }
-
-    return cellsAttacked;
+  isCellAttacked = (r, c) => {
+    return this._matrix[r][c] === 'hit' || this._matrix[r][c] === 'miss';
   }
 
   isCellEmpty = (r, c) => {
-    return _matrix[r][c] === null;
+    return this._matrix[r][c] === null;
   }
 
   getShipsCount = () => {

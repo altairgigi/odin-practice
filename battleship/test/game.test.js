@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Game } from '../src/game.js'
 import { Ship } from '../src/ship.js';
 
@@ -9,15 +9,32 @@ describe('game - Initialisation', () => {
     game = new Game();
   })
 
-  it('should create the human player as the first active player', () => {
-    expect(game.getActivePlayer().getType()).toBe('human');
+  afterEach(() => {
+    vi.restoreAllMocks();
   })
 
-  it('should create two boards', () => {
-    expect(game.playerBoard).toBeDefined();
+  it('should create two boards and two players', () => {
+    expect(game.humanPlayer.getType()).toBe('human');
+    expect(game.humanBoard).toBeDefined();
+    expect(game.botPlayer.getType()).toBe('bot');
     expect(game.botBoard).toBeDefined();
+  })
 
-    expect(game.playerBoard).not.toBe(game.botBoard);
+  it('should randomly select the first active player', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.8);
+
+    game.selectFirstPlayer();
+    let botHasAttacked = false
+
+    for(let c = 0; c <= 9; c++) {
+      for(let r = 0; r <= 9; r++) {
+        if(game.humanBoard.isCellAttacked(r, c)) {
+          botHasAttacked = true;
+        }
+      }
+    }
+
+    expect(botHasAttacked).toBe(true);
   })
 })
 
@@ -66,12 +83,12 @@ describe('game - Run', () => {
 
   it('should keep the same player active if the attack hits', () => {
     const ship = new Ship('cruiser', 3);
-
     game.botBoard.placeShip(ship, 0, 0, 'horizontal');
 
     game.playTurn(0, 0);
 
     expect(game.getActivePlayer().getType()).toBe('human');
+    expect(game.isGameOver()).toBe(false);
   })
 
   it('should pass the turn to the bot player if the attack misses', () => {
@@ -81,13 +98,13 @@ describe('game - Run', () => {
 
     for(let c = 0; c <= 9; c++) {
       for(let r = 0; r <= 9; r++) {
-        if(game.playerBoard[r][c] == "hit" || game.playerBoard[r][c] == "miss") {
+        if(game.humanBoard.isCellAttacked(r, c)) {
           botHasAttacked = true;
         }
       }
     }
 
-    expect(botHasAttacked).toBe('true');
+    expect(botHasAttacked).toBe(true);
   })
 
   it('should declare game over if all the ships were sunk', () => {
@@ -104,7 +121,6 @@ describe('game - Run', () => {
     game.playTurn(2, 2);
 
     expect(game.isGameOver()).toBe(true);
-
     expect(game.getWinner().getType()).toBe('human');
   })
 })

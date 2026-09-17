@@ -12,13 +12,13 @@ class Player {
     let col = c;
 
     if(this._type === "bot") {
-      do{
+      do {
         row = Math.floor(Math.random() * 10)
         col = Math.floor(Math.random() * 10)
-      }while(enemyBoard.isCellEmpty === false)
+      } while(enemyBoard.isCellAttacked(row, col))
     }
 
-    return enemyBoard.launchAttack(row, col);
+    return { row, col };
   }
   
   getType = () => this._type;

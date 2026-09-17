@@ -3,24 +3,41 @@ import { Player } from '../src/player.js'
 import { Board } from '../src/board.js'
 
 describe('player', () => {
-  let botPlayer, enemyBoard;
+  let enemyBoard, botPlayer, humanPlayer;
 
   beforeEach(() => {
     enemyBoard = new Board();
     botPlayer = new Player("bot");
+    humanPlayer = new Player("human");
   });
+  it('should allow a human player to make an attack', () => {
+    let target = humanPlayer.takeTurn(enemyBoard, 2, 3);
+
+    expect(target).toStrictEqual({row: 2, col: 3});
+  })
 
   it('should allow a bot player to make a random attack on an enemy board', () => {
-    botPlayer.takeTurn(enemyBoard);
+    let target = botPlayer.takeTurn(enemyBoard);
 
-    expect(enemyBoard.getCellsAttacked().length).toBe(1);
+    expect(target).toHaveProperty('row');
+    expect(target).toHaveProperty('col');
   })
 
   it('should take 100 attacks without hitting the same place twice', () => {
     for(let i = 0; i < 100; i++) {
-      botPlayer.takeTurn(enemyBoard);
+      const { row, col } = botPlayer.takeTurn(enemyBoard);
+      enemyBoard.launchAttack(row, col);
     }
 
-    expect(enemyBoard.getCellsAttacked().length).toBe(100);
+    let cellsAttacked = 0;
+    for(let r = 0; r < 10; r++) {
+      for(let c = 0; c < 10; c++) {
+        if(enemyBoard.isCellAttacked(r, c)) {
+          cellsAttacked++;
+        }
+      }
+    }
+
+    expect(cellsAttacked).toBe(100);
   })
 })

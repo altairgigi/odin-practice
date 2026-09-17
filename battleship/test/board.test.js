@@ -32,12 +32,6 @@ describe('gameboard', () => {
     expect(ship.isSunk()).toBe(true);
   })
 
-  it('should record missing attacks', () => {
-    gameboard.launchAttack(5, 5);
-
-    expect(gameboard.getCellsAttacked()).toContainEqual([5, 5]);
-  })
-
   it('should return false is some ships are still afloat and true if all are sunk', () => {
     const patrol1 = new Ship("patrol1", 1);
     const patrol2 = new Ship("patrol2", 2);

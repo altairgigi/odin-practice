@@ -1,3 +1,4 @@
+import { rolldownVersion } from "vitest/node";
 import { Board } from "./board";
 import { Player } from "./player";
 import { Ship } from "./ship";
@@ -16,7 +17,7 @@ class Game {
   _winner;
 
   constructor() {
-    this.playerBoard = new Board();
+    this.humanBoard = new Board();
     this.botBoard = new Board();
 
     this.humanPlayer = new Player('human');
@@ -39,7 +40,7 @@ class Game {
 
     const newShip = new Ship(shipData.name, shipData.length);
 
-    const success = this.playerBoard.placeShip(newShip, r, c, orientation);
+    const success = this.humanBoard.placeShip(newShip, r, c, orientation);
 
     if(success) {
       this.playerFleet = this.playerFleet.filter(ship => ship.name !== shipName)
@@ -65,23 +66,61 @@ class Game {
     });
   }
 
-  playTurn = (r, c) => {
-    let hit = this._activeBoard.launchAttack(r, c);
+  selectFirstPlayer = () => {
+    const isHumanFirst = Math.random() < 0.5;
 
-    if(hit) {
-      if(this._activeBoard.allSunk()) {
-        this._winner = this._activePlayer;
-      }
+    if(isHumanFirst) {
+      this._activePlayer = this.humanPlayer;
+      this._activeBoard = this.botBoard;
     }
     else {
-      if(this._activePlayer.getType() === 'human') {
-        this._activePlayer = this.botPlayer;
-        this._activeBoard = this.playerBoard;
+      this._activePlayer = this.botPlayer;
+      this._activeBoard = this.humanBoard;
+      this.playTurn();
+    }
+
+  }
+
+  playTurn = (r = null, c = null) => {
+    if(this.isGameOver()) {
+      return;
+    }
+
+    if(this._activePlayer.getType() === 'human') {
+      if(r === null || c === null) {
+        return;
+      }
+
+      const {row, col} = this._activePlayer.takeTurn(this._activeBoard, r, c);
+      let hit = this._activeBoard.launchAttack(row, col)
+
+      if(hit) {
+        if(this._activeBoard.allSunk()) {
+          this._winner = this._activePlayer;
+        }
+
+        return;
       }
       else {
-        this._activePlayer = this.humanPlayer;
-        this._activeBoard = this.botBoard;
+        this._activePlayer = this.botPlayer;
+        this._activeBoard = this.humanBoard;
       }
+    }
+    
+    if(this._activePlayer.getType() === 'bot') {
+      let hit = true;
+
+      while(hit) {
+        const {row, col} = this._activePlayer.takeTurn(this._activeBoard);
+        hit = this._activeBoard.launchAttack(row, col);
+
+        if(this._activeBoard.allSunk()) {
+          this._winner = this._activePlayer;
+        }
+      }
+
+      this._activePlayer = this.humanPlayer;
+      this._activeBoard = this.botBoard;
     }
   }
 
