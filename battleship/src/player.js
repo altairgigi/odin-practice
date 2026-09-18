@@ -22,7 +22,6 @@ class Player {
   }
   
   getType = () => this._type;
-
 }
 
 export { Player };

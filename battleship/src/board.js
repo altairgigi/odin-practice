@@ -63,14 +63,9 @@ class Board {
     return this._matrix[r][c] === 'hit' || this._matrix[r][c] === 'miss';
   }
 
-  isCellEmpty = (r, c) => {
-    return this._matrix[r][c] === null;
-  }
+  getCellValue = (r, c) => this._matrix[r][c];
 
-  getShipsCount = () => {
-    return this._placedShips.length;
-  }
-
+  getShipsCount = () => this._placedShips.length;
 }
 
 export { Board };
