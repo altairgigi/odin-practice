@@ -1,0 +1,136 @@
+:root {
+  --blue: #3f42e7;
+  --green: #1e8a23; 
+  --red: #930505;
+  --grey: #585858;
+  --white: #f5f5f5;
+  --black: #131313;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--blue);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  background-color: var(--black);
+  max-height: 80px;
+  gap: 20px;
+}
+
+header > h1 {
+  color: var(--green);
+}
+
+#status-message {
+  color: var(--green);
+  font-size: large;
+  font-weight: 700;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 5% 5%;
+  gap: 20px;
+}
+
+#player-board, #bot-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  border: var(--black) 2px solid;
+  aspect-ratio: 1;
+  width: 600px;
+  flex-shrink: 0;
+}
+
+#setup-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#fleet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#fleet-list.vertical {
+  flex-direction: row;
+}
+
+.ship-card {
+  display: grid;
+  grid-template-columns: repeat(var(--ship-length), 1fr);
+  grid-template-rows: 1fr;
+  width: fit-content;
+  cursor: grab;
+}
+
+.ship-card.vertical {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(var(--ship-length), 1fr);
+  height: fit-content;
+}
+
+.ship-card:active {
+  cursor: grabbing;
+}
+
+.ship-segment {
+  background-color: var(--green);
+  border: var(--white) 1px dashed;
+  aspect-ratio: 1;
+  width: 60px;
+  cursor: pointer;
+}
+
+#ready-btn {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+#ready-btn:disabled {
+  background-color: var(--grey);
+  color: var(--white);
+  border: none;
+}
+
+#rotate-btn {
+  background-color: var(--red);
+  color: var(--black);
+}
+
+.cell {
+  background-color: var(--blue);
+  border: var(--white) 1px solid;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.ship {
+  background-color: var(--green);
+}
+
+.hit {
+  background-color: var(--red);
+}
+
+.miss {
+  background-color: var(--grey);
+}

@@ -1,5 +1,3 @@
-import { Board } from "./board.js";
-
 class Player {
   _type;
 
