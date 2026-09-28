@@ -13,7 +13,6 @@ class Ship {
 
   hit = () => {
     this._hits++;
-
     this._isSunk = this._hits == this._length;
   }
 

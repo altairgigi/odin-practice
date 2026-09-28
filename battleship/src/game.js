@@ -38,7 +38,6 @@ class Game {
     }
 
     const newShip = new Ship(shipData.name, shipData.length);
-
     const success = this.humanBoard.placeShip(newShip, r, c, orientation);
 
     if(success) {
@@ -77,7 +76,6 @@ class Game {
       this._activeBoard = this.humanBoard;
       this.playTurn();
     }
-
   }
 
   playTurn = (r = null, c = null) => {
@@ -110,12 +108,27 @@ class Game {
       let hit = true;
 
       while(hit) {
-        const {row, col} = this._activePlayer.takeTurn(this._activeBoard);
+        let {row, col, dir} = this._activePlayer.takeTurn(this._activeBoard);
         hit = this._activeBoard.launchAttack(row, col);
+
+        if(hit && !this._activePlayer.isHunting()) {
+          this._activePlayer.memorise({row, col});
+          this._activePlayer.toggleHunting();
+        }
+        else if(hit && this._activePlayer.isHunting()) {
+          this._activePlayer.memorise(null, dir, {row, col});
+        }
 
         if(this._activeBoard.allSunk()) {
           this._winner = this._activePlayer;
         }
+      }
+
+      if(this._activePlayer.isOneSideDone()) {
+        this._activePlayer.toggleHunting();
+      }
+      if(!this._activePlayer.isHunting()) {
+        this._activePlayer.forget();
       }
 
       this._activePlayer = this.humanPlayer;

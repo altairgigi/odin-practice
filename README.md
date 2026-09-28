@@ -3,10 +3,10 @@ This repository contains various exercises developed for practice during The Odi
 
 ## Contents
 ### Calculator
-A simple calculator in JavaScript with some minimal CSS and support to all the basic functions and operators.
+A simple calculator in JavaScript with minimal CSS and support to all the basic functions and operators.
 
 ### Dashboard
-A sample admin dashboard with a navigation sidebar, an header with profie information and a main section with cards all styled with grid.
+A sample admin dashboard with a navigation sidebar, an header with profile information and a main section with cards all styled with grid.
 
 ### To-Do App
 A JavaScript to-do list manager with minimal CSS styling which allows for the creation and deletion of multiple lists and tasks with completion setting and the option to set due date and priority. The app is built with modules and webpack.
@@ -15,7 +15,7 @@ A JavaScript to-do list manager with minimal CSS styling which allows for the cr
 A basic weather app with minimal CSS that shows informations like temperature, wind speed and direction, sky condition and two-day forecast. The app is built with WeatherAPI.
 
 ### Battleship
-A full JavaScript implementation of the classic battleship game. Still WIP.
+A full JavaScript implementation of the classic battleship game with drag-and-drop placement, bot 'smart-targeting', and terminal-like UI.
 
 ### React CV
 An app to create and edit your own resume in React with Vite made to practice with states, effects and API calls. 

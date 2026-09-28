@@ -42,15 +42,17 @@ class Board {
   }
 
   launchAttack = (r, c) => {
-    if(this._matrix[r][c] !== null && this._matrix[r][c] !== "hit" && this._matrix[r][c] !== "miss") {
+    if(this._matrix[r][c] !== null && !this.isCellAttacked(r, c)) {
       this._matrix[r][c].hit();
       this._matrix[r][c] = "hit";
       return true;
     }
-    else {
+    else if(this._matrix[r][c] === null) {
       this._matrix[r][c] = "miss"
       return false;
     }
+    
+    return false;
   }
 
   allSunk = () => this._placedShips.every((ship) => {

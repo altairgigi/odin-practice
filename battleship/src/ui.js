@@ -1,11 +1,26 @@
 import { Game } from "./game.js"
 
 export function renderUI() {
-  const game = new Game();
+  let game = new Game();
 
-  const playerBoard = document.getElementById('player-board');
-  const botBoard = document.getElementById('bot-board');
+  let playerBoard = document.getElementById('player-board');
+  let botBoard = document.getElementById('bot-board');
   const statusMessage = document.getElementById('status-message');
+  const resetButton = document.getElementById('reset-btn');
+
+  resetButton.addEventListener('click', () => {
+    game = new Game();
+
+    const newPlayerBoard = playerBoard.cloneNode(false);
+    playerBoard.replaceWith(newPlayerBoard);
+    playerBoard = newPlayerBoard;
+
+    const newBotBoard = botBoard.cloneNode(false);
+    botBoard.replaceWith(newBotBoard);
+    botBoard = newBotBoard;
+
+    renderSetup();
+  });
 
   const renderBoard = (board, referenceBoard, isPlayerBoard = false) => {
     board.innerHTML = '';
@@ -36,13 +51,16 @@ export function renderUI() {
 
     const setupArea = document.createElement('div');
     setupArea.id = 'setup-area';
+    
+    const controlArea = document.createElement('div');
+    controlArea.id = 'control-area';
 
     const fleetList = document.createElement('div');
     fleetList.id = 'fleet-list';
 
     const rotateButton = document.createElement('button');
-    rotateButton.id = 'fleet-btn';
-    rotateButton.textContent = 'Rotate';
+    rotateButton.id = 'rotate-btn';
+    rotateButton.textContent = '[ ROTATE ]';
     rotateButton.addEventListener('click', () => {
       currentOrientation = currentOrientation === "horizontal" ? "vertical" : "horizontal";
 
@@ -60,16 +78,17 @@ export function renderUI() {
 
     const readyButton = document.createElement('button')
     readyButton.id = 'ready-btn';
-    readyButton.textContent = 'Ready'
+    readyButton.textContent = '[ READY ]'
     readyButton.disabled = true;
     readyButton.addEventListener('click', () => {
       botBoard.innerHTML = '';
       renderGame();
     });
 
+    controlArea.appendChild(rotateButton);
+    controlArea.appendChild(readyButton);
     setupArea.appendChild(fleetList);
-    setupArea.appendChild(rotateButton);
-    setupArea.appendChild(readyButton);
+    setupArea.appendChild(controlArea);
     botBoard.appendChild(setupArea);
 
     const updateFleetList = () => {
@@ -163,7 +182,8 @@ export function renderUI() {
       renderBoards();
   
       if(game.isGameOver()) {
-        statusMessage.textContent = `The winner is: the ${game.getWinner().getType()}`;
+        statusMessage.textContent = `The winner is: the ${game.getWinner().getType()}!`;
+        resetButton.classList.remove('hidden');
       }
     })
   
@@ -172,6 +192,7 @@ export function renderUI() {
     renderBoards();
 
     statusMessage.textContent = "The battle commence!"
+    resetButton.classList.add('hidden');
   }
 
   renderSetup();
