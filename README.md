@@ -20,6 +20,9 @@ A full JavaScript implementation of the classic battleship game with drag-and-dr
 ### React CV
 An app to create and edit your own resume in React with Vite made to practice with states, effects and API calls. 
 
+### React Shop
+WIP 
+
 ## Instructions
 The files can be downloaded in bulk or singularly. Each folder is independent from the others and has everything needed to run separately.
 The basic requirements are `npm` and `WebPack` for the JavaScript projects, `React` for the react projects, and `Vitest` for the projects with tests. Every other dependency should be handled smoothly by WebPack.
