@@ -21,7 +21,7 @@ A full JavaScript implementation of the classic battleship game with drag-and-dr
 An app to create and edit your own resume in React with Vite made to practice with states, effects and API calls. 
 
 ### React Shop
-WIP 
+A mock e-commerce with three main pages (home, shop and cart) made to simulate an SPA with React Router and Tailwind. 
 
 ## Instructions
 The files can be downloaded in bulk or singularly. Each folder is independent from the others and has everything needed to run separately.
