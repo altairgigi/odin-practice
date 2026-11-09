@@ -10,16 +10,14 @@ export default function ProductList({ rows = 1 }) {
     .then(data => setProducts(data))
   }
 
-  useEffect( () => {
+  useEffect(() => {
     getProducts()
   });
 
   return(
     <div className="grid grid-cols-5 p-2 gap-5">
       {products.map((product) => {
-        return (
-          <ProductCard title={product.title} image={product.image} price={product.price} key={product.id}/>
-        )
+        return <ProductCard product={product} key={product.id}/>
       })}
     </div>
   )
