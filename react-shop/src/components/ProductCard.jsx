@@ -11,7 +11,15 @@ export default function ProductCard({ product }) {
       <h3 className="text-3xl font-bold">{product.title}</h3>
       <div className="flex items-center justify-between mt-auto">
         <span className="text-lg font-semibold text-gray-800">{product.price}$</span>
-        <input type="number" value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} className="w-16 text-center rounded-md border border-green-700"/>
+        <div className="flex gap-1">
+          <label>Qt.
+            <input 
+              type="number" 
+              value={quantity} 
+              onChange={(e) => setQuantity(Number(e.target.value))} 
+              className="w-16 text-center rounded-md border border-green-700"/>
+          </label>
+        </div>
         <button className="px-4 py-2 rounded-md bg-green-700 text-white hover:bg-green-600" onClick={() => handleAddItemToCart(product, quantity)}>
           Add to card
         </button>
