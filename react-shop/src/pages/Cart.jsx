@@ -1,15 +1,15 @@
-import { useState, useContext } from "react"
-import { CartContext } from "../context/CartContext"
+import { useState, useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 export default function Cart() {
-  const [delivery, setDelivery] = useState("0.00")
-  const { cart, handleAddItemToCart, handleRemoveItemFromCart } = useContext(CartContext)
-  const subtotal = cart.reduce((total, item) => total + (item.product.price * item.quantity), 0)
-  const totalPrice = subtotal + Number(delivery)
+  const [delivery, setDelivery] = useState("0.00");
+  const { cart, handleAddItemToCart, handleRemoveItemFromCart } = useContext(CartContext);
+  const subtotal = cart.reduce((total, item) => total + (item.product.price * item.quantity), 0);
+  const totalPrice = subtotal + Number(delivery);
 
   const handleChoice = (e) => {
     setDelivery(e.target.value)
-  }
+  };
 
   return (
     <div className="py-2 px-6">
@@ -80,4 +80,4 @@ export default function Cart() {
       </div>
     </div>
   )
-}
+};

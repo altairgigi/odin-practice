@@ -21,7 +21,7 @@ export default function ProductCard({ product }) {
           </label>
         </div>
         <button className="px-4 py-2 rounded-md bg-green-700 text-white hover:bg-green-600" onClick={() => handleAddItemToCart(product, quantity)}>
-          Add to card
+          Add to cart
         </button>
       </div>
     </div>

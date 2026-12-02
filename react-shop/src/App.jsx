@@ -7,7 +7,7 @@ import Shop from './pages/Shop'
 import Cart from './pages/Cart'
 
 export default function App() {
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState([]);
 
   function handleAddItemToCart(product, quantity){
     const item = cart.find(item => item.product.id === product.id)
@@ -20,11 +20,11 @@ export default function App() {
     else {
       setCart([...cart, {product, quantity}])
     }
-  }
+  };
 
   function handleRemoveItemFromCart(product){
     setCart(cart.filter(item => item.product.id !== product.id))
-  }
+  };
 
   return (
     <CartContext.Provider value={{cart, handleAddItemToCart, handleRemoveItemFromCart}}>

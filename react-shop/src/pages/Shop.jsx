@@ -1,4 +1,4 @@
-import ProductList from "../components/ProductList"
+import ProductList from "../components/ProductList";
 
 export default function Shop() {
   return (
@@ -7,4 +7,4 @@ export default function Shop() {
       <ProductList rows="5"/>
     </div>
   )
-}
+};

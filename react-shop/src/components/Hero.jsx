@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import heroImage from '../assets/hero-image.jpg'
+import { Link } from 'react-router-dom';
+import heroImage from '../assets/hero-image.jpg';
 
 export default function Hero() {
   return (
@@ -11,4 +11,4 @@ export default function Hero() {
       </div>
     </div>
   )
-}
+};

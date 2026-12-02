@@ -1,15 +1,15 @@
-import { useContext } from "react"
-import { Link, NavLink } from "react-router-dom"
-import { CartContext } from "../context/CartContext"
+import { useContext } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
 
 const activeItem = ({isActive}) => {
-  return `font-medium transition-colors ${isActive ? 'text-white bg-blue-400 rounded-full px-2' : 'text-black hover:underline'}`
-}  
+  return `font-medium transition-colors ${isActive ? 'text-white bg-blue-400 rounded-full px-2' : 'text-black hover:underline'}`;
+};  
 
 export default function Header() {
-  const { cart } = useContext(CartContext)
+  const { cart } = useContext(CartContext);
 
-  const itemCount = cart.reduce((total, item) => total + item.quantity, 0)
+  const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <header className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-blue-500">
@@ -45,4 +45,4 @@ export default function Header() {
       </nav>
     </header>
   )
-}
+};
